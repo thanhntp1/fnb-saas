@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --background-alt: #fff7f0;
+  --foreground: #1a1a1a;
+  --muted: #6b7280;
+  --primary: #ff6b35;
+  --primary-dark: #e15a28;
+  --secondary: #004e89;
+  --accent: #f7c548;
+  --success: #10b981;
+  --error: #ef4444;
+  --border: #f1e8de;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-alt: var(--background-alt);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-dark: var(--primary-dark);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-border: var(--border);
+  --font-sans: var(--font-display);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-display), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Custom utility for backdrop-saturated nav */
+.glass {
+  background: color-mix(in srgb, white 80%, transparent);
+  backdrop-filter: saturate(180%) blur(12px);
+}
+
+.gradient-warm {
+  background: linear-gradient(135deg, #ff6b35 0%, #f7931e 50%, #f7c548 100%);
+}
+
+.gradient-warm-soft {
+  background: linear-gradient(180deg, #fff7f0 0%, #ffffff 100%);
+}
+
+/* Hide scrollbar in marquee */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
