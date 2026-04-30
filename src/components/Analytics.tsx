@@ -29,13 +29,15 @@ function loadFbPixel(pixelId: string) {
   if (typeof window === "undefined") return;
   if (window.fbq || pixelId.startsWith("<")) return;
 
-  const fbq = function (this: FbqShim, ...args: unknown[]) {
-    if (this.callMethod) {
-      this.callMethod.apply(this, args);
+  // Closure reference avoids `this` issues in strict mode.
+  // Mirrors the official Facebook Pixel snippet pattern.
+  const fbq: FbqShim = ((...args: unknown[]) => {
+    if (fbq.callMethod) {
+      fbq.callMethod(...args);
     } else {
-      this.queue.push(args);
+      fbq.queue.push(args);
     }
-  } as unknown as FbqShim;
+  }) as unknown as FbqShim;
   fbq.queue = [];
   fbq.push = fbq;
   fbq.loaded = true;
@@ -73,18 +75,26 @@ export function Analytics() {
     if (typeof window === "undefined") return;
     if (window.__fudyAnalyticsLoaded) return;
 
-    const consent = localStorage.getItem(COOKIE_KEY);
-    if (consent === "all") {
-      loadFbPixel(site.fbPixelId);
-      loadGa4(site.ga4MeasurementId);
-      window.__fudyAnalyticsLoaded = true;
-    }
-
-    const onAccept = () => {
-      loadFbPixel(site.fbPixelId);
-      loadGa4(site.ga4MeasurementId);
+    const safeLoad = () => {
+      try {
+        loadFbPixel(site.fbPixelId);
+      } catch (e) {
+        console.error("[fudy] FB Pixel load failed", e);
+      }
+      try {
+        loadGa4(site.ga4MeasurementId);
+      } catch (e) {
+        console.error("[fudy] GA4 load failed", e);
+      }
       window.__fudyAnalyticsLoaded = true;
     };
+
+    const consent = localStorage.getItem(COOKIE_KEY);
+    if (consent === "all") {
+      safeLoad();
+    }
+
+    const onAccept = () => safeLoad();
     window.addEventListener("fudy:consent-accepted", onAccept);
     return () => window.removeEventListener("fudy:consent-accepted", onAccept);
   }, []);
