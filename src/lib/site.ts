@@ -1,0 +1,15 @@
+export const site = {
+  brand: "Fudy",
+  tagline: "Fudy — Bán đồ ăn dễ dàng",
+  domain: "fudy.app",
+  url: "https://fudy.app",
+  phoneFounder: "0969 65 2468",
+  phoneFounderRaw: "0969652468",
+  zaloUrl: "https://zalo.me/0969652468",
+  email: "support@fudy.app",
+  fbPage: "#",
+  formspreeEndpoint: "https://formspree.io/f/mvzloova",
+  fbPixelId: "<FB_PIXEL_ID>",
+  ga4MeasurementId: "<GA4_MEASUREMENT_ID>",
+  videoEmbedUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+} as const;
